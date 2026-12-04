@@ -4,6 +4,11 @@
 
 **End-to-end API testing of a REST API using Postman, Newman and Excel test documentation**
 
+🧪 **30 test cases** &nbsp;|&nbsp; ✅ **22 passed** &nbsp;|&nbsp; ❌ **8 failed** &nbsp;|&nbsp; 🐞 **4 bugs found**
+
+</div>
+
+---
 
 ## 📌 Overview
 
