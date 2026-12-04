@@ -4,7 +4,6 @@
 
 **End-to-end API testing of a REST API using Postman, Newman and Excel test documentation**
 
----
 
 ## 📌 Overview
 
@@ -43,20 +42,20 @@ It includes a Postman collection with automated tests, **30 documented test case
 
 ```
 restful-booker-api-testing/
-│
-├── 📂 postman/
-│   ├── Restful-Booker-API-Tests.postman_collection.json
-│   └── Restful-Booker.postman_environment.json
-│
-├── 📂 test-cases/
-│   └── Restful-Booker-Test-Cases.xlsx
-│
-├── 📂 reports/
-│   └── newman-report.html
-│
-├── 📂 screenshots/          # Bug evidence
-│
-└── 📄 README.md
+|
+|-- postman/
+|   |-- Restful-Booker-API-Tests.postman_collection.json
+|   +-- Restful-Booker.postman_environment.json
+|
+|-- test-cases/
+|   +-- Restful-Booker-Test-Cases.xlsx
+|
+|-- reports/
+|   +-- newman-report.html
+|
+|-- screenshots/        (bug evidence screenshots)
+|
++-- README.md
 ```
 
 ---
