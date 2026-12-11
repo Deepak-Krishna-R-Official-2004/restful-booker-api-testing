@@ -40,6 +40,7 @@ It includes a Postman collection with automated tests, **30 documented test case
 | ⚙️ **Newman + htmlextra** | Running the collection from the command line and generating the HTML report |
 | 📊 **Excel** | Test cases and bug reports |
 | 🔀 **Git and GitHub** | Version control and portfolio |
+| ⚡ **GitHub Actions** | Runs the collection automatically on every push |
 
 ---
 
@@ -59,6 +60,9 @@ restful-booker-api-testing/
 |   +-- newman-report.html
 |
 |-- screenshots/        (bug evidence screenshots)
+|
+|-- .github/workflows/
+|   +-- api-tests.yml   (runs the tests on GitHub Actions)
 |
 +-- README.md
 ```
@@ -98,11 +102,18 @@ The workbook has four sheets:
 
 📄 Full details, including steps to reproduce, request body, expected and actual result, and impact, are in the **Bug Reports** sheet of the Excel file.
 
-📸 Evidence screenshots are in the [`screenshots`](screenshots) folder.
+📸 Evidence for every bug is in the [`screenshots`](screenshots) folder:
+
+| Bug | Evidence |
+| :---: | :--- |
+| BUG_001 | [Missing lastname → 500](screenshots/BUG_001_missing_lastname_500.png) · [Empty body → 500](screenshots/BUG_001_empty_body_500.png) |
+| BUG_002 | [Checkout before check-in → 200](screenshots/BUG_002_checkout_before_checkin_200.png) · [Wrong date format → 200](screenshots/BUG_002_wrong_date_format_200.png) · [Negative price → 200](screenshots/BUG_002_negative_price_200.png) |
+| BUG_003 | [PUT non-existent ID → 405](screenshots/BUG_003_put_nonexistent_405.png) · [PATCH non-existent ID → 405](screenshots/BUG_003_patch_nonexistent_405.png) |
+| BUG_004 | [Wrong password → 200](screenshots/BUG_004_wrong_password_200.png) · [Empty credentials → 200](screenshots/BUG_004_empty_credentials_200.png) · [No password → 200](screenshots/BUG_004_no_password_line_200.png) · [Wrong letter case → 200](screenshots/BUG_004_wrong_lettercase_200.png) |
 
 **Example: BUG_001, a missing `lastname` returns 500**
 
-![BUG_001 missing lastname returns 500](screenshots/screenshots-BUG_001_missing_lastname_500.png)
+![BUG_001 missing lastname returns 500](screenshots/BUG_001_missing_lastname_500.png)
 
 ---
 
@@ -142,6 +153,8 @@ newman run postman/Restful-Booker-API-Tests.postman_collection.json -e postman/R
 
 Open `reports/newman-report.html` in your browser.
 
+**Run it on GitHub:** the tests also run automatically with **GitHub Actions** on every push. Open the **Actions** tab, pick the latest *API Tests* run and download the `newman-report` file.
+
 **Prefer Postman?** Import both files from the `postman` folder, select the **Restful-Booker Environment**, and run the collection.
 
 > [!WARNING]
@@ -158,13 +171,17 @@ Open `reports/newman-report.html` in your browser.
 
 ## 👨‍💻 About Me
 
-I'm **Deepak Krishna R**, a software tester based in Chennai, moving into QA.
+I'm **Deepak Krishna R**, a fresher software tester based in Chennai.
 
 - 🧰 Manual and automation testing: Selenium, Java, TestNG, Maven
 - 📮 API testing with Postman
 - 📋 Jira, Git and GitHub
 
-🔗 **My other project:** [Kartly, an e-commerce test automation framework](https://github.com/Deepak-Krishna-R-Official-2004/Kartly)
+**My other projects**
+
+- 🛒 [Kartly](https://github.com/Deepak-Krishna-R-Official-2004/Automation-Testing-Project): Selenium + Java + TestNG framework with 125 automated test methods
+- 🧪 [NexusOS](https://github.com/Deepak-Krishna-R-Official-2004/NexusOS-Manual-Testing-Project): manual testing project with 510 executed test cases and 51 logged defects
+- 🔗 [LinkedIn](https://www.linkedin.com/in/deepak-krishna-r2004)
 
 ---
 

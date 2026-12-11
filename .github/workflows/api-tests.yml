@@ -1,0 +1,41 @@
+name: API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Newman and the HTML reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      # The collection contains tests that are designed to fail on the known API
+      # defects (BUG_001 to BUG_003), so the run reports failed assertions by design.
+      # --suppress-exit-code keeps the job green; check the report for the results.
+      - name: Run the Postman collection
+        run: >
+          newman run postman/Restful-Booker-API-Tests.postman_collection.json
+          -e postman/Restful-Booker.postman_environment.json
+          -r cli,htmlextra
+          --reporter-htmlextra-export reports/newman-report.html
+          --reporter-htmlextra-title "Restful-Booker API Test Report"
+          --suppress-exit-code
+
+      - name: Upload the HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: reports/newman-report.html
